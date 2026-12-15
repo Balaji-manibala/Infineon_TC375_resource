@@ -1,0 +1,113 @@
+################################################################################
+# Automatically-generated file. Do not edit!
+################################################################################
+
+-include ../makefile.init
+
+RM := rm -rf
+
+# All of the sources participating in the build are defined here
+-include sources.mk
+-include Libraries/iLLD/TC3xx/Tricore/_PinMap/TC37x/subdir.mk
+-include Libraries/iLLD/TC3xx/Tricore/_Impl/subdir.mk
+-include Libraries/iLLD/TC3xx/Tricore/Stm/Std/subdir.mk
+-include Libraries/iLLD/TC3xx/Tricore/Src/Std/subdir.mk
+-include Libraries/iLLD/TC3xx/Tricore/Scu/Std/subdir.mk
+-include Libraries/iLLD/TC3xx/Tricore/Port/Std/subdir.mk
+-include Libraries/iLLD/TC3xx/Tricore/Pms/Std/subdir.mk
+-include Libraries/iLLD/TC3xx/Tricore/Mtu/Std/subdir.mk
+-include Libraries/iLLD/TC3xx/Tricore/Gtm/Std/subdir.mk
+-include Libraries/iLLD/TC3xx/Tricore/Evadc/Std/subdir.mk
+-include Libraries/iLLD/TC3xx/Tricore/Evadc/Adc/subdir.mk
+-include Libraries/iLLD/TC3xx/Tricore/Cpu/Trap/subdir.mk
+-include Libraries/iLLD/TC3xx/Tricore/Cpu/Std/subdir.mk
+-include Libraries/iLLD/TC3xx/Tricore/Cpu/Irq/subdir.mk
+-include Libraries/Service/CpuGeneric/SysSe/Bsp/subdir.mk
+-include Libraries/Infra/Ssw/TC3xx/Tricore/subdir.mk
+-include Libraries/Infra/Platform/Tricore/Compilers/subdir.mk
+-include Configurations/Debug/subdir.mk
+-include Configurations/subdir.mk
+-include subdir.mk
+ifneq ($(MAKECMDGOALS),clean)
+ifneq ($(strip $(C++M_DEPS)),)
+-include $(C++M_DEPS)
+endif
+ifneq ($(strip $(C++_DEPS)),)
+-include $(C++_DEPS)
+endif
+ifneq ($(strip $(CCM_DEPS)),)
+-include $(CCM_DEPS)
+endif
+ifneq ($(strip $(CC_DEPS)),)
+-include $(CC_DEPS)
+endif
+ifneq ($(strip $(CPP_DEPS)),)
+-include $(CPP_DEPS)
+endif
+ifneq ($(strip $(CXXM_DEPS)),)
+-include $(CXXM_DEPS)
+endif
+ifneq ($(strip $(CXX_DEPS)),)
+-include $(CXX_DEPS)
+endif
+ifneq ($(strip $(C_DEPS)),)
+-include $(C_DEPS)
+endif
+ifneq ($(strip $(C_UPPER_DEPS)),)
+-include $(C_UPPER_DEPS)
+endif
+endif
+
+-include ../makefile.defs
+
+OPTIONAL_TOOL_DEPS := \
+$(wildcard ../makefile.defs) \
+$(wildcard ../makefile.init) \
+$(wildcard ../makefile.targets) \
+
+
+BUILD_ARTIFACT_NAME := Ex4_ADC Potentiometer Reading using AURIX TC375
+BUILD_ARTIFACT_EXTENSION := elf
+BUILD_ARTIFACT_PREFIX :=
+BUILD_ARTIFACT := $(BUILD_ARTIFACT_PREFIX)$(BUILD_ARTIFACT_NAME)$(if $(BUILD_ARTIFACT_EXTENSION),.$(BUILD_ARTIFACT_EXTENSION),)
+
+# Add inputs and outputs from these tool invocations to the build variables 
+SECONDARY_SIZE += \
+"Ex4_ADC Potentiometer Reading using AURIX TC375.siz" \
+
+
+# All Target
+all: main-build
+
+# Main-build Target
+main-build: "Ex4_ADC Potentiometer Reading using AURIX TC375.elf" secondary-outputs
+
+# Tool invocations
+"Ex4_ADC Potentiometer Reading using AURIX TC375.elf": $(OBJS) makefile $(OPTIONAL_TOOL_DEPS) ".Ex4_ADC Potentiometer Reading using AURIX TC375.elf.opt"
+	@echo 'Building target: $@'
+	@echo 'Invoking: TASKING Linker'
+	cctc -f ".Ex4_ADC Potentiometer Reading using AURIX TC375.elf.opt"
+	@echo 'Finished building target: $@'
+	@echo ' '
+
+".Ex4_ADC Potentiometer Reading using AURIX TC375.elf.opt":
+	@argfile ".Ex4_ADC Potentiometer Reading using AURIX TC375.elf.opt" --lsl-file="../Lcf_Tasking_Tricore_Tc.lsl" -Wl-Oc -Wl-OL -Wl-Ot -Wl-Ox -Wl-Oy -Wl--map-file="Ex4_ADC Potentiometer Reading using AURIX TC375.map" -Wl-mc -Wl-mf -Wl-mi -Wl-mk -Wl-ml -Wl-mm -Wl-md -Wl-mr -Wl-mu --no-warnings= -Wl--error-limit=42 --fp-model=3 -lrt --lsl-core=vtc --exceptions --strict --anachronisms --force-c++ -Ctc37x -o"Ex4_ADC Potentiometer Reading using AURIX TC375.elf" -Wl-o"Ex4_ADC Potentiometer Reading using AURIX TC375.hex:IHEX" $(OBJS)
+
+.PHONY: ".Ex4_ADC Potentiometer Reading using AURIX TC375.elf.opt"
+
+"Ex4_ADC Potentiometer Reading using AURIX TC375.siz": "Ex4_ADC Potentiometer Reading using AURIX TC375.elf" makefile $(OPTIONAL_TOOL_DEPS)
+	@echo 'Invoking: Print Size'
+	elfsize  "Ex4_ADC Potentiometer Reading using AURIX TC375.elf"
+	@echo 'Finished building: $@'
+	@echo ' '
+
+# Other Targets
+clean:
+	-$(RM) "Ex4_ADC Potentiometer Reading using AURIX TC375.siz" Ex4_ADC\" Potentiometer"\" Reading"\" using"\" AURIX"\" TC375.elf"
+	-@echo ' '
+
+secondary-outputs: $(SECONDARY_SIZE)
+
+.PHONY: all clean dependents main-build
+
+-include ../makefile.targets
