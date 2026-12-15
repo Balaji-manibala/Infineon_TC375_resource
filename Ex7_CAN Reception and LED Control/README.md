@@ -50,7 +50,7 @@ No.	Component	Specification
 3	Computer	Windows PC
 4	USB Connection	USB cables for TC375 board and USB-CAN interface
 5	CAN Connection	CANH, CANL and common GND
-6	Onboard LEDs	Two onboard green LEDs
+6	Onboard LEDs	Two green LEDs
 Software
 No.	Software	Version / Specification
 1	AURIX Development Studio	1.10.40
@@ -203,26 +203,27 @@ LED Control Logic
 
 The application processes the received CAN data according to the following logic:
 
-CAN Message Received
-         |
-    Check CAN ID
-         |
-     ID = 0x123?
-         |
-  Extract Data Bytes
-         |
-   +-----+-----+
-   |           |
- Byte 0      Byte 1
-   |           |
-Control LED1  Control LED2
-   |           |
-0x01 = ON    0x01 = ON
-0x00 = OFF   0x00 = OFF
-   |           |
-   +-----+-----+
-         |
- Continue Reception
+text
+       CAN Message Received
+                |
+         Check CAN ID
+                |
+           ID = 0x123?
+                |
+         Extract Data Bytes
+                |
+        +-------+-------+
+        |               |
+      Byte 0          Byte 1
+        |               |
+     Control LED1    Control LED2
+        |               |
+    0x01 = ON       0x01 = ON
+    0x00 = OFF      0x00 = OFF
+        |               |
+        +-------+-------+
+                |
+       Continue Reception
 
 6. CAN Communication and Reception Theory
 6.1 Controller Area Network (CAN)
@@ -277,6 +278,7 @@ Frame Type	Standard Data Frame
 
 Example CAN data:
 
+text
 01 00 00 00 00 00 00 00
 
 
@@ -301,33 +303,40 @@ The AURIX TC375 and Waveshare USB-CAN interface must use the same baud rate for 
 
 The application receives CAN messages from TSMaster through the Waveshare USB-CAN interface.
 
-TSMaster
-    |
-Transmit CAN ID
-   0x123
-    |
-    v
-Waveshare USB-CAN V2.12
-    |
-    v
-   CAN Bus
-    |
-    v
-AURIX TC375 CAN0
-    |
-Receive CAN Message
-    |
-Check Acceptance Filter
-    |
-CAN ID = 0x123?
-    |
-Extract Data Bytes
-    |
- +--+--+
- |     |
-
-
-Byte 0 Byte 1 | | LED1 LED2 | | +--+--+ | Update LED Outputs | Continue Reception
+text
+          TSMaster
+              |
+       Transmit CAN ID
+           0x123
+              |
+              v
+    Waveshare USB-CAN V2.12
+              |
+              v
+          CAN Bus
+              |
+              v
+       AURIX TC375 CAN0
+              |
+       Receive CAN Message
+              |
+       Check Acceptance Filter
+              |
+         CAN ID = 0x123?
+              |
+       Extract Data Bytes
+              |
+        +-----+-----+
+        |           |
+      Byte 0      Byte 1
+        |           |
+      LED1        LED2
+        |           |
+        +-----+-----+
+              |
+       Update LED Outputs
+              |
+       Continue Reception
 
 6.7 Active-LOW LED Operation
 
@@ -415,7 +424,7 @@ Test	CAN ID	Byte 0	Byte 1	LED1 (P00.5)	LED2 (P00.6)
 4	0x123	0x00	0x00	OFF	OFF
 TSMaster Verification
 
-In TSMaster, configure and transmit the following CAN frame:
+In TSMaster, configure and transmit the following CAN frame.
 
 Parameter	Configuration
 CAN Channel	Waveshare USB-CAN
