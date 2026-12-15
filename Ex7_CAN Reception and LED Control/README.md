@@ -60,7 +60,7 @@ No.	Software	Version / Specification
 
 No additional external LEDs, push buttons or sensors are required.
 
-4. CAN and GPIO Pin Configuration
+4. CAN Pin Configuration
 
 The experiment uses CAN0 Node 0 of the AURIX TC375 microcontroller to receive CAN messages and control two onboard green LEDs.
 
@@ -100,6 +100,11 @@ Identifier Length	11-bit
 Accepted CAN Identifier	0x123
 Data Length Code	8 bytes
 Receive Buffer	Configured CAN RX Buffer
+
+Important: The CAN transceiver must be enabled before communication. In this experiment, P20.6 is driven LOW to enable normal transceiver operation.
+
+The CANH, CANL and GND connections must be correctly connected between the development board and USB-CAN interface. Appropriate CAN bus termination must also be ensured.
+
 LED Logic
 
 Both onboard LEDs use active-LOW logic.
@@ -108,9 +113,7 @@ GPIO Output	LED Status
 HIGH (1)	OFF
 LOW (0)	ON
 
-Important: The CAN transceiver must be enabled before communication. In this experiment, P20.6 is driven LOW to enable normal transceiver operation.
-
-The CANH, CANL and GND connections must be correctly connected between the development board and USB-CAN interface. Appropriate CAN bus termination must also be ensured.
+The application converts the received CAN command into the appropriate GPIO output level.
 
 5. Software Implementation
 
@@ -135,7 +138,7 @@ CAN receive buffer is configured.
 Acceptance filtering is configured for CAN identifier 0x123.
 CAN Message Reception
 
-The application continuously monitors the CAN receive buffer for incoming messages.
+The application continuously monitors the CAN receive buffer for incoming CAN messages.
 
 The reception operation follows these steps:
 
@@ -228,7 +231,7 @@ text
 6. CAN Communication and Reception Theory
 6.1 Controller Area Network (CAN)
 
-Controller Area Network (CAN) is a serial communication protocol developed for reliable communication between electronic control units.
+Controller Area Network (CAN) is a serial communication protocol developed for reliable communication between Electronic Control Units (ECUs).
 
 Unlike point-to-point communication, CAN allows multiple ECUs to communicate over a common two-wire bus.
 
@@ -278,9 +281,7 @@ Frame Type	Standard Data Frame
 
 Example CAN data:
 
-text
 01 00 00 00 00 00 00 00
-
 
 In this example:
 
@@ -292,10 +293,7 @@ The CAN baud rate represents the communication speed of the CAN bus.
 
 The configured baud rate in this experiment is:
 
-CAN Baud Rate
-=
-500
- kbps
+CAN Baud Rate = 500 kbps
 
 The AURIX TC375 and Waveshare USB-CAN interface must use the same baud rate for successful communication.
 
@@ -362,7 +360,7 @@ Open AURIX Development Studio.
 Select File → New → New AURIX Project.
 Enter the project name:
 
-Ex7_CAN Reception and LED Control using AURIX TC375
+Ex7_CAN_Reception_and_LED_Control
 
 Select the target board KIT_A2G_TC375_LITE.
 Select the TASKING compiler.
@@ -402,14 +400,49 @@ Part E – LED Operation Verification
 
 Transmit the following CAN commands using TSMaster.
 
-Transmit 01 00 00 00 00 00 00 00.
-Verify that LED1 switches ON and LED2 remains OFF.
-Transmit 00 01 00 00 00 00 00 00.
-Verify that LED1 switches OFF and LED2 switches ON.
-Transmit 01 01 00 00 00 00 00 00.
-Verify that both LEDs switch ON.
-Transmit 00 00 00 00 00 00 00 00.
-Verify that both LEDs switch OFF.
+Test 1 – LED1 ON, LED2 OFF
+
+Transmit:
+
+01 00 00 00 00 00 00 00
+
+Expected response:
+
+LED1 switches ON.
+LED2 remains OFF.
+
+Test 2 – LED1 OFF, LED2 ON
+
+Transmit:
+
+00 01 00 00 00 00 00 00
+
+Expected response:
+
+LED1 switches OFF.
+LED2 switches ON.
+
+Test 3 – Both LEDs ON
+
+Transmit:
+
+01 01 00 00 00 00 00 00
+
+Expected response:
+
+LED1 switches ON.
+LED2 switches ON.
+
+Test 4 – Both LEDs OFF
+
+Transmit:
+
+00 00 00 00 00 00 00 00
+
+Expected response:
+
+LED1 switches OFF.
+LED2 switches OFF.
 8. Expected CAN Output and LED Operation
 
 After successful programming, the AURIX TC375 continuously monitors incoming CAN messages.
@@ -459,7 +492,7 @@ LED1 and LED2 should operate independently based on Byte 0 and Byte 1 respective
 
 Messages with identifiers other than 0x123 should not change the LED states.
 
-Experiment Result: SUCCESSFULLY COMPLETED
+9. Result
 
 The CAN0 peripheral of the AURIX TC375 microcontroller was configured to receive standard CAN messages at 500 kbps.
 
@@ -467,7 +500,9 @@ The CAN acceptance filter was configured for identifier 0x123. The received data
 
 The experiment demonstrates CAN message reception, identifier filtering, data extraction and GPIO-based output control using the Infineon AURIX TC375 microcontroller.
 
-9. Learning Outcomes
+Experiment Result: SUCCESSFULLY COMPLETED
+
+10. Learning Outcomes
 
 After completing this experiment, the following concepts were understood:
 
@@ -494,8 +529,8 @@ Engine Control Module (ECM).
 Transmission Control Module (TCM).
 Anti-lock Braking System (ABS).
 Body Control Module (BCM).
-Instrument cluster.
-Electric power steering system.
+Instrument Cluster.
+Electric Power Steering System.
 Battery Management System (BMS).
 
 In an actual vehicle, one ECU can transmit a command over the CAN network, and another ECU receives and processes that command.
@@ -504,24 +539,25 @@ For example, a Body Control Module can receive CAN commands and control lighting
 
 This experiment demonstrates the basic concept of receiving CAN commands and controlling physical outputs based on the received data.
 
-10. References
+11. References
 Infineon AURIX Development Studio: https://www.infineon.com/aurixdevelopmentstudio
 Infineon AURIX Code Examples: https://github.com/Infineon/AURIX_code_examples
 Infineon AURIX Documentation: https://www.infineon.com/
-TSMaster: https://www.tosunai.com/
+TSMaster CAN Monitoring Software: https://www.tosunai.com/
+12. Project Information
+Parameter	Details
+Experiment	Experiment 7 – CAN Message Reception and LED Control
+Platform	Infineon AURIX TC375 Lite Kit V2.0
+CAN Interface	Waveshare USB-CAN V2.12
+Monitoring Software	TSMaster
+Development Environment	AURIX Development Studio 1.10.40
+Programming Language	Embedded C
+Status	Completed and Hardware Verified
+Author	Balaji Manibala
+13. Program Source Code
 
-Experiment 7 – CAN Message Reception and LED Control
-
-Platform: Infineon AURIX TC375 Lite Kit V2.0
-
-CAN Interface: Waveshare USB-CAN V2.12
-
-Monitoring Software: TSMaster
-
-Status: Completed and Hardware Verified
-
-Author: Balaji Manibala
-
-Program Source Code
+The complete application source code is available in:
 
 View Cpu0_Main.c
+
+./src/Cpu0_Main.c
