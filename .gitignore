@@ -1,0 +1,30 @@
+# Build output
+Debug/
+Release/
+Build/
+build/
+out/
+
+# Compiler generated files
+*.o
+*.a
+*.elf
+*.hex
+*.map
+*.lst
+*.d
+*.su
+
+# Temporary files
+*.tmp
+*.log
+*.bak
+*~
+
+# Operating system files
+Thumbs.db
+.DS_Store
+
+# Editor temporary files
+*.swp
+*.swo
