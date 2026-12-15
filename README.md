@@ -70,7 +70,7 @@ Each experiment contains its own source code and practical documentation.
 
 Download and install AURIX Development Studio:
 
-https://www.infineon.com/aurixdevelopmentstudio
+https://softwaretools.infineon.com/assets/com.ifx.tb.tool.aurixide
 
 ### 2. Clone the Repository
 
